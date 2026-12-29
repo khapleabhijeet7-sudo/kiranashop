@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kirana Shop Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🏪</span><div><strong>Kirana Tycoon 3D</strong><small>Buy • Sell • Renovate</small></div></div>
+      <div class="stat"><small>WALLET</small><strong id="wallet">₹1,000</strong></div>
+      <div class="stat"><small>TODAY'S SALES</small><strong id="sales">₹0</strong></div>
+      <button id="saveBtn" class="secondary">Save</button>
+      <button id="resetBtn" class="danger">Reset</button>
+    </header>
+
+    <main class="layout">
+      <section class="scene-wrap">
+        <div id="scene" aria-label="3D shop scene"></div>
+        <div class="scene-label"><span class="live-dot"></span> SHOP OPEN <span id="shopLevel">Level 1 • Small Shop</span></div>
+        <div class="controls-help"><b>Controls</b><br>WASD / Arrow keys: move camera<br>Drag: rotate view • Scroll: zoom</div>
+        <div id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel">
+        <nav class="tabs">
+          <button class="tab active" data-tab="store">🛒 Store</button>
+          <button class="tab" data-tab="upgrade">🛠️ Renovate</button>
+          <button class="tab" data-tab="business">📈 Business</button>
+        </nav>
+        <section id="storeTab" class="tab-content">
+          <h2>Shop products</h2>
+          <p class="muted">Buy stock for your shelves, then sell to visiting customers.</p>
+          <div id="products"></div>
+          <div class="customer-box">
+            <div><span class="customer-emoji">🧑</span><div><b>Customer waiting</b><small id="customerNeed">Needs 1 item</small></div></div>
+            <button id="serveBtn" class="primary">Serve customer</button>
+          </div>
+        </section>
+        <section id="upgradeTab" class="tab-content hidden">
+          <h2>Renovate your shop</h2>
+          <p class="muted">Spend virtual coins to expand your small starter store.</p>
+          <div id="upgradeCard" class="upgrade-card"></div>
+          <ul class="feature-list"><li>More shelf space</li><li>Better shop appearance</li><li>Higher customer traffic</li></ul>
+        </section>
+        <section id="businessTab" class="tab-content hidden">
+          <h2>Business report</h2>
+          <div class="metric-grid">
+            <div class="metric"><small>Items sold</small><b id="itemsSold">0</b></div>
+            <div class="metric"><small>Store level</small><b id="levelMetric">1</b></div>
+            <div class="metric"><small>Shop value</small><b id="shopValue">₹500</b></div>
+            <div class="metric"><small>Inventory value</small><b id="stockValue">₹0</b></div>
+          </div>
+          <h3>Recent activity</h3><ol id="activity" class="activity"></ol>
+        </section>
+        <footer class="panel-footer">Prototype • Virtual currency only • Progress saves in this browser</footer>
+      </aside>
+    </main>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
